@@ -1,0 +1,10 @@
+import { useEffect, useState } from 'react';
+type DemoRequest = { id: number; email: string; status: string; created_at: string };
+export default function DemoRequests() {
+	const [requests, setRequests] = useState<DemoRequest[]>([]); const [error, setError] = useState('');
+	const authHeaders = { Authorization: `Bearer ${localStorage.getItem('auth_token') || ''}` };
+	const load = () => fetch('http://localhost:8000/api/demo-requests', { headers: authHeaders }).then((response) => response.json()).then(setRequests).catch(() => setError('Could not load demo requests'));
+	useEffect(() => { load(); }, []);
+	const accept = async (id: number) => { await fetch(`http://localhost:8000/api/demo-requests/${id}/accept`, { method: 'PUT', headers: authHeaders }); load(); };
+	return <div><h1 className="text-3xl font-semibold text-white">Demo requests</h1><p className="mt-2 text-gray-400">Review and accept requests submitted from the public demo form.</p>{error && <p className="mt-6 text-red-300">{error}</p>}<div className="mt-8 overflow-x-auto rounded-xl border border-gray-800 bg-panel/70"><table className="w-full min-w-[620px] text-left text-sm"><thead className="border-b border-gray-800 text-gray-400"><tr><th className="px-5 py-4">Email</th><th className="px-5 py-4">Submitted</th><th className="px-5 py-4">Status</th><th className="px-5 py-4">Action</th></tr></thead><tbody>{requests.map((request) => <tr key={request.id} className="border-b border-gray-800/70 text-gray-200"><td className="px-5 py-4 text-white">{request.email}</td><td className="px-5 py-4">{new Date(request.created_at).toLocaleString()}</td><td className="px-5 py-4">{request.status}</td><td className="px-5 py-4">{request.status === 'PENDING' && <button onClick={() => accept(request.id)} className="rounded-md bg-emerald-500 px-3 py-2 text-xs font-semibold text-slate-950">Accept</button>}</td></tr>)}</tbody></table>{requests.length === 0 && <p className="p-10 text-center text-gray-500">No demo requests yet.</p>}</div></div>;
+}

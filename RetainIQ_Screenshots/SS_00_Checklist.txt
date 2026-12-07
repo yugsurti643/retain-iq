@@ -1,0 +1,29 @@
+RetainIQ screenshot checklist
+18 PNG files, numbered in requested sequence
+
+[x] SS_01 - Landing / Home Page
+[x] SS_02 - Login Page
+[x] SS_03 - Registration Page
+[x] SS_04 - Main Dashboard
+[x] SS_05 - Customer List
+[x] SS_06 - Customer Details
+[x] SS_07 - CSV Dataset Upload
+[x] SS_08 - Successful Dataset Import
+[x] SS_09 - Churn Prediction Result
+[x] SS_10 - Customer Analytics
+[x] SS_11 - AI Analysis / Recommendations
+[x] SS_12 - Performance Marketing
+[x] SS_13 - Workspace / User Management
+[x] SS_14 - Audit Logs
+[x] SS_15 - Backend API
+[x] SS_16 - Database Structure
+[x] SS_17 - Validation / Error Handling
+[x] SS_18 - Model Evaluation
+
+Evidence notes:
+- SS_11 shows the actual evidence-only response; no external LLM was configured.
+- SS_12 shows the implemented "Coming soon" page; marketing is not available yet.
+- SS_15 is the successful /api/health response.
+- SS_16 is a read-only schema introspection of the local SQLite database. It declares no foreign-key constraints.
+- SS_18 uses the saved backend/ml/metrics.json values. The training workflow does not save a confusion matrix.
+- Customer rows shown in the workspace screenshots are synthetic and were removed after capture.
